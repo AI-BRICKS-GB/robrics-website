@@ -1,6 +1,4 @@
-Public Sans: Copyright 2015 The Public Sans Project Authors (https://github.com/uswds/public-sans)
-Newsreader: Copyright 2020 The Newsreader Project Authors (https://github.com/productiontype/Newsreader)
-Both are bundled as WOFF2 subsets from the @fontsource packages.
+Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

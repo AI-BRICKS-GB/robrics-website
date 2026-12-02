@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security at Robrics · Vettor</title>
+<meta name="description" content="Installed in your environment, no telemetry, signed releases and keys kept in your HSM or vault.">
+<link rel="canonical" href="https://robrics.ai/security/">
+<meta name="theme-color" content="#041A1C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Robrics">
+<meta property="og:title" content="Security at Robrics · Vettor">
+<meta property="og:description" content="Installed in your environment, no telemetry, signed releases and keys kept in your HSM or vault.">
+<meta property="og:url" content="https://robrics.ai/security/">
+<meta property="og:image" content="https://robrics.ai/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<div class="page" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow glow-a" aria-hidden="true"></div>
+<div class="glow glow-b" aria-hidden="true"></div>
+<header class="wrap site-header">
+  <a class="brand" href="/" aria-label="Robrics, home">r<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12.6" fill="none" stroke="#5BE8B4" stroke-width="3.4"/><circle cx="15" cy="15" r="5.6" fill="none" stroke="#5BE8B4" stroke-width="2.6" opacity=".65"/><circle cx="22.5" cy="8" r="4" fill="#73C2FF"/></svg>brics</a>
+  <nav class="nav" aria-label="Main">
+    <a href="/vettor/">Vettor</a>
+    <a href="/solutions/">Solutions</a>
+    <a href="/security/" aria-current="page">Security</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+  <div class="header-cta">
+    <a class="btn btn-sm" href="/contact/">Book a conversation</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Main, phone">
+    <a href="/vettor/">Vettor</a>
+    <a href="/solutions/">Solutions</a>
+    <a href="/security/" aria-current="page">Security</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+    <a class="btn" href="/contact/">Book a conversation</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="wrap page-hero">
+<div class="hero-rings" aria-hidden="true"></div>
+<h1>Security is the product</h1>
+<p class="lead">Vettor needs read access to sensitive systems to find AI. Protecting that access, and your data, comes before every feature.</p>
+<div class="actions"><a class="btn btn-lg" href="/contact/?topic=security">Request the security pack</a></div>
+</section>
+<section class="wrap section" aria-labelledby="h-data">
+<div class="panel reveal">
+<h2 id="h-data">Your data never leaves you</h2>
+<div class="panel-body">
+<ul class="checks single">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Vettor is installed in your environment: one server, Kubernetes, or your own cloud account.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>It works without internet access. No telemetry. Robrics never hosts or receives your data; the only link is the licence file.</span></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="wrap section" aria-labelledby="h-access">
+<h2 id="h-access">Access kept to the minimum, and checked</h2>
+<div class="flow" aria-hidden="true"></div>
+<ul class="tiles">
+<li class="tile reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Read-only connections</h3><p>Vettor never changes the systems it reads or the bots it tests.</p></li>
+<li class="tile reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3"/></svg></span><h3>No stored keys where avoidable</h3><p>Use your platform's own identity, a key held in your HSM or key service, or a reference to your vault, fetched only when needed.</p></li>
+<li class="tile reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Checked, not assumed</h3><p>After each read Vettor reports whether a key would also work away from Vettor, and whether its vault access reaches secrets that are not its own.</p></li>
+<li class="tile reveal"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg></span><h3>Locked destinations</h3><p>Credentials are only ever sent to the vendor's real addresses.</p></li>
+</ul>
+</section>
+<section class="wrap section" aria-labelledby="h-trust">
+<h2 id="h-trust">Built to be trusted</h2>
+<div class="flow" aria-hidden="true"></div>
+<ul class="checks">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Signed releases, checked by the installer before anything runs.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Third-party components pinned to verified versions.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Containers run read-only, as a non-root user, with no extra privileges.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Secrets encrypted and bound to the record they belong to.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>An optional split layout: the web server holds no connection secrets; separate readers in their own network zone send signed findings.</span></li>
+</ul>
+</section>
+<section class="wrap section" aria-labelledby="h-people">
+<h2 id="h-people">People and evidence</h2>
+<div class="flow" aria-hidden="true"></div>
+<ul class="checks">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Passkeys or two-step verification, single sign-on with your identity provider, and identity confirmed again before risky actions.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>A tamper-evident activity log, sealed and checkable, forwarded to your SIEM.</span></li>
+</ul>
+</section>
+<section class="wrap section" aria-labelledby="h-docs">
+<div class="two-col">
+<div class="col-text">
+<h2 id="h-docs">Security documents</h2>
+<p class="section-intro">A security review brief, the security architecture and our answers to common security questionnaires are available on request.</p>
+<div class="actions"><a class="btn" href="/contact/?topic=security">Request the security pack</a></div>
+</div>
+<div class="col-text">
+<h2 id="h-vuln">Reporting a vulnerability</h2>
+<p class="section-intro">Found a security issue in Vettor or robrics.ai? Email <a href="mailto:support@robrics.ai">support@robrics.ai</a>. We acknowledge reports promptly and will keep you updated until the issue is fixed.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-cols">
+    <div class="footer-brand"><a class="brand" href="/" aria-label="Robrics, home">r<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12.6" fill="none" stroke="#5BE8B4" stroke-width="3.4"/><circle cx="15" cy="15" r="5.6" fill="none" stroke="#5BE8B4" stroke-width="2.6" opacity=".65"/><circle cx="22.5" cy="8" r="4" fill="#73C2FF"/></svg>brics</a><p>Vettor helps banks, insurers and other regulated firms find, test and prove the AI they use.</p></div>
+    <nav class="footer-col" aria-labelledby="f-product"><h2 id="f-product">Product</h2><a href="/vettor/">Vettor</a><a href="/security/">Security</a></nav>
+    <nav class="footer-col" aria-labelledby="f-solutions"><h2 id="f-solutions">Solutions</h2><a href="/solutions/consumer-duty/">Consumer Duty evidence</a><a href="/solutions/ai-discovery/">Find all your AI</a><a href="/solutions/ai-agents/">AI agents</a><a href="/solutions/uk-ai-regulation/">AI regulation for UK firms</a></nav>
+    <nav class="footer-col" aria-labelledby="f-company"><h2 id="f-company">Company</h2><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+    <nav class="footer-col" aria-labelledby="f-legal"><h2 id="f-legal">Legal</h2><a href="/privacy/">Privacy notice</a><a href="/cookies/">Cookie notice</a><a href="/terms/">Terms of use</a><a href="/accessibility/">Accessibility statement</a></nav>
+  </div>
+  <div class="wrap footer-base">
+    <p>© 2026 Robrics Limited. Registered in England and Wales. Vettor is a product of Robrics Limited.</p>
+    <a class="to-top" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Back to top</a>
+  </div>
+</footer>
+<a class="to-top-float" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+</div>
+</body>
+</html>

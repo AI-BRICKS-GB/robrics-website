@@ -1,6 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://robrics.ai/</loc></url>
+  <url><loc>https://robrics.ai/vettor/</loc></url>
+  <url><loc>https://robrics.ai/solutions/</loc></url>
+  <url><loc>https://robrics.ai/solutions/consumer-duty/</loc></url>
+  <url><loc>https://robrics.ai/solutions/ai-discovery/</loc></url>
+  <url><loc>https://robrics.ai/solutions/ai-agents/</loc></url>
+  <url><loc>https://robrics.ai/solutions/uk-ai-regulation/</loc></url>
+  <url><loc>https://robrics.ai/security/</loc></url>
+  <url><loc>https://robrics.ai/about/</loc></url>
+  <url><loc>https://robrics.ai/contact/</loc></url>
   <url><loc>https://robrics.ai/privacy/</loc></url>
+  <url><loc>https://robrics.ai/cookies/</loc></url>
   <url><loc>https://robrics.ai/terms/</loc></url>
+  <url><loc>https://robrics.ai/accessibility/</loc></url>
 </urlset>

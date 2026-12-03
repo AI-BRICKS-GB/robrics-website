@@ -7,6 +7,13 @@ OUT = sys.argv[1]
 SITE = "https://robrics.ai"
 E = html.escape
 
+import hashlib
+def _ver(path):
+    with open(os.path.join(OUT, path), "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()[:10]
+CSS_V = _ver("assets/css/site.css")
+JS_V = _ver("assets/js/site.js")
+
 ICON = {
  "radar": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/></svg>',
  "list": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>',
@@ -103,8 +110,8 @@ def page(path, title, desc, section, body, glow_b=True, noindex=False):
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css">
-<script src="/assets/js/site.js" defer></script>
+<link rel="stylesheet" href="/assets/css/site.css?v={CSS_V}">
+<script src="/assets/js/site.js?v={JS_V}" defer></script>
 </head>
 <body>
 <div class="page" id="top">

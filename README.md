@@ -70,3 +70,5 @@ Then open http://localhost:8080. The contact form needs Cloudflare to run (`npx 
 6. Keep **Web Analytics** and **Bot Fight Mode** off, or update the privacy and cookie notices: both add scripts or cookies.
 
 Every push to `main` deploys automatically.
+
+The build script adds a version (`?v=…`) to the stylesheet and script links, taken from their contents, so visitors never get an old cached copy after a change. Always run it after editing `assets/css/site.css` or `assets/js/site.js`.

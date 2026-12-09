@@ -192,7 +192,8 @@ def cta(h, p, label="Book a conversation", href="/contact/"):
 
 def shot(img, w, h, alt, cap=None):
     c = f"<figcaption>{cap}</figcaption>" if cap else ""
-    return f'''<figure class="shot reveal"><img src="/assets/img/{img}.webp" srcset="/assets/img/{img}-1x.webp {w//2}w, /assets/img/{img}.webp {w}w" sizes="(min-width: 1248px) 700px, (min-width: 960px) 58vw, calc(100vw - 48px)" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{E(alt)}">{c}</figure>'''
+    v1, v2 = _ver(f"assets/img/{img}-1x.webp"), _ver(f"assets/img/{img}.webp")
+    return f'''<figure class="shot reveal"><img src="/assets/img/{img}.webp?v={v2}" srcset="/assets/img/{img}-1x.webp?v={v1} {w//2}w, /assets/img/{img}.webp?v={v2} {w}w" sizes="(min-width: 1248px) 700px, (min-width: 960px) 58vw, calc(100vw - 48px)" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{E(alt)}">{c}</figure>'''
 
 
 PILOT_STEPS = '''<ol class="steps">
@@ -292,6 +293,7 @@ vettor = f'''{page_hero("Vettor: AI assurance for regulated firms", "Find every 
  ("A browser extension", "shows which AI websites staff really use, without blocking anything."),
  ("Model files checked", "for code that runs when they are loaded."),
 ])}
+<div class="section-media">{shot("discovery", 2560, 1600, "Discovery running in Vettor: each connected source on a radar as it is read (Microsoft 365, Okta, Copilot Studio and company laptops done or reading), with the new AI found so far listed beside it")}</div>
 </section>
 
 <section class="wrap section" aria-labelledby="h-govern">
@@ -433,6 +435,9 @@ consumer = f'''{page_hero("Show your chatbot delivers good outcomes for customer
 page("/solutions/consumer-duty/", "Consumer Duty evidence for AI chatbots · Robrics", "Test chatbots, voice bots and agents against Consumer Duty outcomes and get signed evidence for your board and the FCA.", "/solutions/", consumer)
 
 discovery = f'''{page_hero("Know every AI system your firm uses", "AI arrives through many doors: approved projects, vendor updates, browser tools and features switched on by default. Vettor reads your identity, cloud, code and device systems, read-only, and builds one register you can trust.", [("See discovery in a demo", "/contact/?topic=shadow-ai")], SOL_CRUMB)}
+<section class="wrap section">
+{shot("discovery", 2560, 1600, "Discovery running in Vettor: each connected source on a radar as it is read (Microsoft 365, Okta, Copilot Studio and company laptops done or reading), with the new AI found so far listed beside it")}
+</section>
 <section class="wrap section" aria-labelledby="h-finds">
 <h2 id="h-finds">What discovery gives you</h2>
 <div class="flow" aria-hidden="true"></div>

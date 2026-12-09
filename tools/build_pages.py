@@ -70,12 +70,12 @@ def header(section):
     {nav}
   </nav>
   <div class="header-cta">
-    <a class="btn btn-sm" href="/contact/">Book a conversation</a>
+    <a class="btn btn-sm" href="/contact/?topic=demo">Book a demo</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <nav class="mobile-menu" id="mobile-menu" aria-label="Main, phone">
     {mob}
-    <a class="btn" href="/contact/">Book a conversation</a>
+    <a class="btn" href="/contact/?topic=demo">Book a demo</a>
   </nav>
 </header>'''
 
@@ -210,6 +210,17 @@ def shot(img, w, h, alt, cap=None):
     return f'''<figure class="shot reveal"><img src="/assets/img/{img}.webp?v={v2}" srcset="/assets/img/{img}-1x.webp?v={v1} {w//2}w, /assets/img/{img}.webp?v={v2} {w}w" sizes="(min-width: 1248px) 700px, (min-width: 960px) 58vw, calc(100vw - 48px)" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{E(alt)}">{c}</figure>'''
 
 
+TRUST = [
+ ("Never in the live path", "Vettor works alongside your systems, not in front of them. No added latency, nothing that can block a customer."),
+ ("Runs in your environment", "Docker, Kubernetes or your own cloud account. It works without internet access."),
+ ("Read-only", "It reads the systems you connect and never changes them."),
+ ("No telemetry", "Nothing is sent to Robrics. Your data stays inside your estate."),
+]
+TICK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+def trust_strip(label="How Vettor runs"):
+    items = "".join(f'<li><span class="trust-i">{TICK}</span><div><b>{E(t)}</b><span>{E(d)}</span></div></li>' for t, d in TRUST)
+    return f'<ul class="trust reveal" aria-label="{E(label)}">{items}</ul>'
+
 PILOT_STEPS = '''<ol class="steps">
 <li class="reveal"><span class="step-n">Step 1</span><h3>Install</h3><p>We set Vettor up in your environment with your team.</p></li>
 <li class="reveal"><span class="step-n">Step 2</span><h3>Discover</h3><p>Connect the systems you choose and see what AI is really in use.</p></li>
@@ -222,8 +233,7 @@ home = f'''<section class="wrap hero">
 <div class="hero-text">
 <h1>Prove your AI is safe for your customers.</h1>
 <p class="lead">Robrics builds Vettor, the AI assurance product for banks, insurers and other regulated firms. Find every AI system you use, test the ones your customers talk to, and give your auditors evidence they can check.</p>
-<div class="actions"><a class="btn btn-lg" href="/contact/">Book a conversation</a><a class="btn btn-lg btn-ghost" href="/vettor/">See how Vettor works</a></div>
-<p class="small-note">Installed in your own environment. Robrics never holds your data.</p>
+<div class="actions"><a class="btn btn-lg" href="/contact/?topic=demo">Book a demo</a><a class="btn btn-lg btn-ghost" href="/demo/">Watch it run</a></div>
 </div>
 <div class="hero-visual">
 <div class="radar" role="img" aria-label="Illustration: Vettor discovery finding AI across a firm's systems">
@@ -235,6 +245,10 @@ home = f'''<section class="wrap hero">
 <div class="blip blip-4"></div><div class="tag tag-4">Code assistant · new</div>
 </div>
 </div>
+</section>
+
+<section class="wrap trust-wrap">
+{trust_strip()}
 </section>
 
 <section class="wrap section">
@@ -289,7 +303,28 @@ home = f'''<section class="wrap hero">
 page("/", "Robrics · AI assurance for regulated firms", "Robrics makes Vettor: it finds every AI system you use, tests the ones your customers talk to, and gives auditors evidence they can verify.", "/", home, ld=[ORG, WEBSITE])
 
 # ---------------------------------------------------------------- Vettor
-vettor = f'''{page_hero("Vettor: AI assurance for regulated firms", "Find every AI system you use, decide what is allowed, test what your customers talk to, and prove it with evidence your auditors can verify.", [("Book a demo", "/contact/?topic=pilot"), ("Read the security overview", "/security/")])}
+vettor = f'''{page_hero("Vettor: AI assurance for regulated firms", "Find every AI system you use, decide what is allowed, test what your customers talk to, and prove it with evidence your auditors can verify.", [("Book a demo", "/contact/?topic=demo"), ("Read the security overview", "/security/")])}
+<section class="wrap trust-wrap">
+{trust_strip()}
+</section>
+
+<section class="wrap section" aria-labelledby="h-oob" id="how-it-runs">
+<span class="section-label">How it runs</span>
+<h2 id="h-oob">Out of band, by design</h2>
+<p class="section-intro">Many AI guardrail tools sit inline: a proxy between your customers and the model, on every message. Vettor never does. It assures your AI from the side, so it can never slow down or stop a customer conversation.</p>
+<div class="compare reveal">
+<div class="compare-col"><h3>An inline AI proxy</h3><ul>
+<li>Sits between your customers and the model</li>
+<li>Adds latency to every message</li>
+<li>If it slows down or fails, customers feel it</li>
+<li>Often runs as a vendor's cloud service that sees your live traffic</li></ul></div>
+<div class="compare-col us"><h3>Vettor</h3><ul>
+<li>Works from read-only connections, its own test conversations and copies of your logs</li>
+<li>Adds nothing to the customer's journey</li>
+<li>If Vettor stops, your services carry on as normal</li>
+<li>Runs inside your environment and sends nothing to Robrics</li></ul></div>
+</div>
+</section>
 
 <section class="wrap section">
 {shot("home", 2560, 1600, "Vettor home screen: AI systems in the register, controls in place, test pass rate, open issues and what needs a decision")}
@@ -500,6 +535,9 @@ page("/solutions/uk-ai-regulation/", "AI regulation for UK financial firms · Ro
 
 # ---------------------------------------------------------------- Security
 security = f'''{page_hero("Security is the product", "Vettor needs read access to sensitive systems to find AI. Protecting that access, and your data, comes before every feature.", [("Request the security pack", "/contact/?topic=security")])}
+<section class="wrap trust-wrap">
+{trust_strip("Security at a glance")}
+</section>
 <section class="wrap section" aria-labelledby="h-data">
 <div class="panel reveal">
 <h2 id="h-data">Your data never leaves you</h2>
@@ -581,7 +619,7 @@ about = f'''{page_hero("We help regulated firms use AI they can stand behind", "
 page("/about/", "About Robrics", "A UK company helping banks, insurers and regulated firms use AI they can stand behind.", "/about/", about, ld=[ORG])
 
 # ---------------------------------------------------------------- Contact
-TOPICS = [("consumer-duty", "Consumer Duty evidence for a chatbot"), ("shadow-ai", "Finding shadow AI"), ("agents", "AI agents"), ("uk-regulation", "UK AI regulation"), ("pilot", "A pilot"), ("security", "Something else")]
+TOPICS = [("demo", "A demo of Vettor"), ("consumer-duty", "Consumer Duty evidence for a chatbot"), ("shadow-ai", "Finding shadow AI"), ("agents", "AI agents"), ("uk-regulation", "UK AI regulation"), ("pilot", "A pilot"), ("security", "Something else")]
 pills = "\n".join(f'<label class="pill"><input type="radio" name="topic" value="{E(v)}" data-key="{k}"><span>{E(v)}</span></label>' for k, v in TOPICS)
 def options(items, prompt):
     return f'<option value="">{prompt}</option>' + "".join(f"<option>{E(i)}</option>" for i in items)
@@ -752,10 +790,28 @@ lost = f'''<section class="wrap lost">
 </section>'''
 page("/404.html", "Page not found · Robrics", "This page does not exist.", "", lost, glow_b=False, noindex=True)
 
+demo = f'''{page_hero("See Vettor find the AI in a firm", "This is Vettor's discovery running in a demo bank: each connected system is read, and every AI tool, feature and agent it finds appears as it lands. A demo shows you the rest on your own questions.", [("Book a demo", "/contact/?topic=demo"), ("How Vettor runs", "/vettor/#how-it-runs")])}
+<section class="wrap section demo-run">
+<figure class="shot reveal"><picture>
+<source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/discovery-run-still.webp?v={_ver('assets/img/discovery-run-still.webp')}">
+<img src="/assets/img/discovery-run.webp?v={_ver('assets/img/discovery-run.webp')}" width="900" height="694" decoding="async" alt="Vettor discovery running: Microsoft 365, Okta, Copilot Studio, Databricks and company laptops are read one after another on a radar, and new AI found (Fireflies.ai, Perplexity, Otter.ai, an HR helpdesk agent and Ollama) is listed as each finishes, ending with Decide the 5 new AI">
+</picture><figcaption>Demo data. In a pilot, Vettor reads the systems you choose.</figcaption></figure>
+</section>
+<section class="wrap trust-wrap">
+{trust_strip()}
+</section>
+<section class="wrap section" aria-labelledby="h-demo">
+<h2 id="h-demo">What a 30-minute demo covers</h2>
+<div class="flow" aria-hidden="true"></div>
+{checks(["Discovery: what Vettor would find across your identity, cloud, code and devices.", "Testing: how a customer-facing chatbot is checked against FCA Consumer Duty.", "Evidence: the signed report and pack your auditors and supervisors can verify.", "Running it: how Vettor is installed in your environment, and what it never touches."], single=True)}
+</section>
+{cta("Book a 30-minute demo", "Tell us a little about your AI. We will set up a walkthrough at a time that suits you.", "Book a demo", "/contact/?topic=demo")}'''
+page("/demo/", "See Vettor in action · Robrics", "Watch Vettor's discovery find AI in a demo bank, then book a 30-minute walkthrough.", "/vettor/", demo)
+
 # ---------------------------------------------------------------- sitemap
 import datetime as _dt
 LASTMOD = _dt.date.today().isoformat()
-urls = ["/", "/vettor/", "/solutions/", "/solutions/consumer-duty/", "/solutions/ai-discovery/", "/solutions/ai-agents/", "/solutions/uk-ai-regulation/", "/security/", "/about/", "/contact/", "/privacy/", "/cookies/", "/terms/", "/accessibility/"]
+urls = ["/", "/vettor/", "/demo/", "/solutions/", "/solutions/consumer-duty/", "/solutions/ai-discovery/", "/solutions/ai-agents/", "/solutions/uk-ai-regulation/", "/security/", "/about/", "/contact/", "/privacy/", "/cookies/", "/terms/", "/accessibility/"]
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

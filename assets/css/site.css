@@ -323,3 +323,25 @@ fieldset + .fields { margin-top: 24px; }
 
 /* a screenshot below a section's text */
 .section-media{margin-top:40px}
+
+/* how Vettor runs: four facts, straight under the hero */
+.trust-wrap { margin-top: -40px; padding-bottom: 20px; }
+.trust { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.trust li { display: flex; gap: 12px; align-items: flex-start; padding: 18px 18px 20px; border-radius: var(--radius); border: 1px solid var(--line-2); background: rgba(91, 232, 180, .05); }
+.trust-i { flex: none; display: inline-flex; width: 28px; height: 28px; border-radius: 50%; align-items: center; justify-content: center; background: rgba(91, 232, 180, .16); color: var(--green); }
+.trust-i svg { width: 16px; height: 16px; }
+.trust b { display: block; font-weight: 600; font-size: 17px; color: var(--ink); }
+.trust span:not(.trust-i) { display: block; margin-top: 4px; font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+@media (max-width: 1000px) { .trust { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .trust { grid-template-columns: 1fr; } .trust-wrap { margin-top: -24px; } }
+
+/* inline proxy compared with Vettor */
+.compare { margin-top: 32px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.compare-col { padding: 26px 28px; border-radius: var(--radius); border: 1px solid var(--line); }
+.compare-col.us { border-color: rgba(91, 232, 180, .55); background: rgba(91, 232, 180, .06); }
+.compare-col h3 { font-size: 22px; }
+.compare-col ul { margin: 14px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--ink-2); }
+.compare-col:not(.us) ul { color: var(--muted); }
+@media (max-width: 760px) { .compare { grid-template-columns: 1fr; } }
+.demo-run .shot { max-width: 980px; margin: 0 auto; }
+.demo-run .shot img { width: 100%; height: auto; }

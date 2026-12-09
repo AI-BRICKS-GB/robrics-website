@@ -8,11 +8,23 @@ SITE = "https://robrics.ai"
 E = html.escape
 
 import hashlib
+import json
 def _ver(path):
     with open(os.path.join(OUT, path), "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()[:10]
 CSS_V = _ver("assets/css/site.css")
 JS_V = _ver("assets/js/site.js")
+
+ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#org", "name": "Robrics",
+       "legalName": "Robrics Limited", "alternateName": ["Robrics AI", "Robrics Ltd"], "url": SITE + "/",
+       "logo": SITE + "/apple-touch-icon.png", "email": "support@robrics.ai",
+       "description": "Robrics is a UK company that makes Vettor, AI assurance software for banks, insurers and other regulated firms.",
+       "address": {"@type": "PostalAddress", "addressCountry": "GB"}}
+WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE + "/#website", "name": "Robrics",
+           "alternateName": "Robrics AI", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en-GB"}
+VETTOR = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Vettor", "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Windows, Linux", "url": SITE + "/vettor/", "publisher": {"@id": SITE + "/#org"},
+          "description": "Vettor finds every AI system a firm uses, tests the AI customers talk to against rules such as FCA Consumer Duty, and produces evidence auditors can verify."}
 
 ICON = {
  "radar": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 12l6-6"/></svg>',
@@ -86,8 +98,10 @@ def footer():
 <a class="to-top-float" href="#top" aria-label="Back to top">{UP}</a>'''
 
 
-def page(path, title, desc, section, body, glow_b=True, noindex=False):
+def page(path, title, desc, section, body, glow_b=True, noindex=False, ld=None):
     canon = SITE + path
+    # structured data for search engines (a data block: not run as script, so the CSP is unchanged)
+    ldj = "".join(f'\n<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     robots = '\n<meta name="robots" content="noindex">' if noindex else ""
     gb = '\n<div class="glow glow-b" aria-hidden="true"></div>' if glow_b else ""
     doc = f'''<!doctype html>
@@ -111,7 +125,7 @@ def page(path, title, desc, section, body, glow_b=True, noindex=False):
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v={CSS_V}">
-<script src="/assets/js/site.js?v={JS_V}" defer></script>
+<script src="/assets/js/site.js?v={JS_V}" defer></script>{ldj}
 </head>
 <body>
 <div class="page" id="top">
@@ -272,7 +286,7 @@ home = f'''<section class="wrap hero">
 </section>
 
 {cta("Ask us how your chatbot would score", "Tell us about the AI your customers use. We will show you what Vettor would test and the evidence it would give you.")}'''
-page("/", "Robrics · AI assurance for regulated firms", "Vettor finds every AI system you use, tests the ones your customers talk to, and gives auditors evidence they can verify.", "/", home)
+page("/", "Robrics · AI assurance for regulated firms", "Robrics makes Vettor: it finds every AI system you use, tests the ones your customers talk to, and gives auditors evidence they can verify.", "/", home, ld=[ORG, WEBSITE])
 
 # ---------------------------------------------------------------- Vettor
 vettor = f'''{page_hero("Vettor: AI assurance for regulated firms", "Find every AI system you use, decide what is allowed, test what your customers talk to, and prove it with evidence your auditors can verify.", [("Book a demo", "/contact/?topic=pilot"), ("Read the security overview", "/security/")])}
@@ -387,7 +401,7 @@ vettor = f'''{page_hero("Vettor: AI assurance for regulated firms", "Find every 
 </section>
 
 {cta("See Vettor on your own AI", "Six weeks from installation to review, in your environment, with a signed evidence pack at the end.", "Book a demo", "/contact/?topic=pilot")}'''
-page("/vettor/", "Vettor · Discover, test and prove your AI", "AI discovery, register, controls, chatbot and agent testing, and signed evidence. Runs in your environment.", "/vettor/", vettor)
+page("/vettor/", "Vettor by Robrics · Discover, test and prove your AI", "AI discovery, register, controls, chatbot and agent testing, and signed evidence. Runs in your environment.", "/vettor/", vettor, ld=[VETTOR])
 
 # ---------------------------------------------------------------- Solutions index
 sol_cards = [
@@ -564,7 +578,7 @@ about = f'''{page_hero("We help regulated firms use AI they can stand behind", "
 <p class="section-intro">Robrics Limited, registered in England and Wales.</p>
 </section>
 {cta("Talk to us about your AI", "Tell us what AI your customers and staff use, and whether a pilot makes sense.")}'''
-page("/about/", "About Robrics", "A UK company helping banks, insurers and regulated firms use AI they can stand behind.", "/about/", about)
+page("/about/", "About Robrics", "A UK company helping banks, insurers and regulated firms use AI they can stand behind.", "/about/", about, ld=[ORG])
 
 # ---------------------------------------------------------------- Contact
 TOPICS = [("consumer-duty", "Consumer Duty evidence for a chatbot"), ("shadow-ai", "Finding shadow AI"), ("agents", "AI agents"), ("uk-regulation", "UK AI regulation"), ("pilot", "A pilot"), ("security", "Something else")]
@@ -739,10 +753,12 @@ lost = f'''<section class="wrap lost">
 page("/404.html", "Page not found · Robrics", "This page does not exist.", "", lost, glow_b=False, noindex=True)
 
 # ---------------------------------------------------------------- sitemap
+import datetime as _dt
+LASTMOD = _dt.date.today().isoformat()
 urls = ["/", "/vettor/", "/solutions/", "/solutions/consumer-duty/", "/solutions/ai-discovery/", "/solutions/ai-agents/", "/solutions/uk-ai-regulation/", "/security/", "/about/", "/contact/", "/privacy/", "/cookies/", "/terms/", "/accessibility/"]
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:
-        f.write(f"  <url><loc>{SITE}{u}</loc></url>\n")
+        f.write(f"  <url><loc>{SITE}{u}</loc><lastmod>{LASTMOD}</lastmod></url>\n")
     f.write("</urlset>\n")
 print("built", len(urls) + 3, "pages")

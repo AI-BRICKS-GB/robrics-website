@@ -320,3 +320,6 @@ fieldset + .fields { margin-top: 24px; }
 .tile:has(.tile-link:focus-visible) { outline: 2px solid var(--green); outline-offset: 3px; }
 .tile-link:focus-visible { outline: none; }
 .tile .tile-h { margin-bottom: 8px; font-size: 20px; letter-spacing: -0.02em; }
+
+/* a screenshot below a section's text */
+.section-media{margin-top:40px}

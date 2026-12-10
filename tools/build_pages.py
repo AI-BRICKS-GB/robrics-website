@@ -103,6 +103,9 @@ def page(path, title, desc, section, body, glow_b=True, noindex=False, ld=None):
     # structured data for search engines (a data block: not run as script, so the CSP is unchanged)
     ldj = "".join(f'\n<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (ld or []))
     robots = '\n<meta name="robots" content="noindex">' if noindex else ""
+    # a page kept out of search names no canonical address: "noindex" plus a canonical sends search engines mixed signals
+    canon_tag = "" if noindex else f'\n<link rel="canonical" href="{canon}">'
+    og_url = "" if noindex else f'\n<meta property="og:url" content="{canon}">'
     gb = '\n<div class="glow glow-b" aria-hidden="true"></div>' if glow_b else ""
     doc = f'''<!doctype html>
 <html lang="en-GB" class="no-js">
@@ -110,14 +113,12 @@ def page(path, title, desc, section, body, glow_b=True, noindex=False, ld=None):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
-<meta name="description" content="{E(desc)}">{robots}
-<link rel="canonical" href="{canon}">
+<meta name="description" content="{E(desc)}">{robots}{canon_tag}
 <meta name="theme-color" content="#041A1C">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Robrics">
 <meta property="og:title" content="{E(title)}">
-<meta property="og:description" content="{E(desc)}">
-<meta property="og:url" content="{canon}">
+<meta property="og:description" content="{E(desc)}">{og_url}
 <meta property="og:image" content="{SITE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

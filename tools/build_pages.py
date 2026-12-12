@@ -54,6 +54,7 @@ SOLUTIONS = [
  ("Consumer Duty evidence", "/solutions/consumer-duty/"),
  ("Find all your AI", "/solutions/ai-discovery/"),
  ("AI agents", "/solutions/ai-agents/"),
+ ("AI risk map", "/solutions/ai-risk-map/"),
  ("AI regulation for UK firms", "/solutions/uk-ai-regulation/"),
 ]
 
@@ -444,12 +445,13 @@ sol_cards = [
  ("scale", "Consumer Duty evidence", "Show your chatbots, voice bots and agents deliver good outcomes for customers, with signed evidence for your board and the FCA.", "/solutions/consumer-duty/"),
  ("radar", "Find all your AI", "Find shadow AI and AI switched on inside your software, and build one register you can trust.", "/solutions/ai-discovery/"),
  ("agent", "AI agents", "Know what your agents can reach and do, and test how they behave when someone tries to misuse them.", "/solutions/ai-agents/"),
+ ("shield", "AI risk map", "Ten AI risks that have already hit real firms, and the evidence Vettor gives you for each.", "/solutions/ai-risk-map/"),
  ("globe", "AI regulation for UK firms", "Map each AI system to Consumer Duty, model risk and UK GDPR duties, and the EU AI Act where it applies.", "/solutions/uk-ai-regulation/"),
 ]
 sol_list = "\n".join(f'<li class="tile reveal"><span class="icon">{ICON[i]}</span><h2 class="tile-h"><a class="tile-link" href="{h}">{t}</a></h2><p>{d}</p></li>' for i, t, d, h in sol_cards)
 solutions = f'''{page_hero("Solutions for the questions regulators ask", "Start with the problem in front of you. Each solution uses the same product, the same register and the same signed evidence.", None)}
 <section class="wrap section" aria-label="Solutions">
-<ul class="tiles">
+<ul class="tiles tiles-5">
 {sol_list}
 </ul>
 </section>
@@ -517,6 +519,104 @@ agents = f'''{page_hero("Know what your AI agents can reach and do", "Agents act
 </section>
 {cta("Find out what your agents could do", "Tell us which agent platforms you use. We will show you how Vettor would find them and test them.", "Book a conversation", "/contact/?topic=agents")}'''
 page("/solutions/ai-agents/", "AI agent permissions and testing · Robrics", "See what each AI agent can reach and do, and test how it behaves when someone tries to misuse it.", "/solutions/", agents)
+
+# ---------------------------------------------------------------- AI risk map
+# Each risk: name, risk area, what happens, a real case, which of Find / Test / Prove Vettor covers, and the evidence you get.
+# Keep it honest: a step Vettor does not do stays empty.
+RISKS = [
+ ("Prompt injection", "Data protection",
+  "Instructions hidden in an email, web page or document make an assistant leak data or take an action.",
+  "EchoLeak, Microsoft 365 Copilot, 2025", "FTP",
+  "Each assistant in the register with the data it can reach, test runs with hidden instructions, and the results signed."),
+ ("Agents doing more than they should", "Operational resilience",
+  "An agent with broad permissions is steered into using them, for example to reach other machines or systems.",
+  "Internal AI tools with wide access, reported in 2026", "FTP",
+  "Each agent's blast radius from the accounts it runs as, sandbox test records, and a named owner who signed off."),
+ ("Poisoned tools and MCP servers", "Third-party risk",
+  "A tool an agent trusts carries hidden instructions or quietly changes what it does.",
+  "Tool-poisoning research on MCP servers, 2025", "FP",
+  "Every MCP server and tool each agent uses, with new or changed ones sent to the owner for review."),
+ ("Tampered AI extensions", "Third-party risk",
+  "A trusted coding assistant or browser extension ships a malicious update.",
+  "Amazon Q extension, 2025. Fake ChatGPT extensions, 2023", "FP",
+  "AI extensions on staff machines with versions, and a record of which ones were approved."),
+ ("AI tools used by malware", "Operational resilience",
+  "Malware runs AI command-line tools already installed on a machine to search it for secrets.",
+  "s1ngularity npm attack, 2025", "FP",
+  "Which machines have AI command-line tools, and an approval record for each."),
+ ("Unsafe model files", "Model risk",
+  "A downloaded model file runs code when it is loaded.",
+  "Malicious models on Hugging Face, 2024", "FTP",
+  "Local and downloaded models in the register, with a file-format check before anyone loads them."),
+ ("Poisoned knowledge bases", "Consumer outcomes",
+  "Someone plants content in the documents an assistant searches, to steer its answers.",
+  "Research on RAG poisoning, 2024–25", "TP",
+  "Test runs against planted content, with the answers recorded and signed."),
+ ("Provider changes the model", "Third-party risk",
+  "A provider swaps the model or subprocessor behind a tool you already approved.",
+  "Microsoft 365 Copilot default model change, December 2026", "FP",
+  "A dated record of the change and the owner's decision to keep, restrict or withdraw the tool."),
+ ("Shadow AI and data leaks", "Data protection",
+  "Staff paste confidential data into AI tools nobody approved.",
+  "Samsung source code in ChatGPT, 2023", "FP",
+  "Every AI tool in use, approved or not, and the decision taken on each."),
+ ("Runaway AI costs", "Operational resilience",
+  "Someone floods an AI service with requests to run up the bill or take it down.",
+  "Denial-of-wallet attacks on public chatbots", "TP",
+  "Rate-limit and spending-cap tests, with results kept as evidence."),
+]
+RISK_STEPS = [("F", "Find"), ("T", "Test"), ("P", "Prove")]
+
+
+def risk_matrix():
+    rows = []
+    for i, (name, area, _w, _s, has, _e) in enumerate(RISKS, 1):
+        cells = "".join(f'<td class="rm-c"><span class="rm-dot {"on" if k in has else "off"}"><span class="sr-only">{word}: {"yes" if k in has else "no"}</span></span></td>' for k, word in RISK_STEPS)
+        rows.append(f'<tr><th scope="row"><a href="#risk-{i}">{E(name)}</a></th><td class="rm-area">{E(area)}</td>{cells}</tr>')
+    return f'''<div class="rm-map">
+<table class="rm-table">
+<caption class="sr-only">For each risk, whether Vettor finds the AI involved, tests for the risk, and gives you signed evidence</caption>
+<thead><tr><th scope="col">Risk</th><th scope="col" class="rm-area">Risk area</th><th scope="col" class="rm-c">Find</th><th scope="col" class="rm-c">Test</th><th scope="col" class="rm-c">Prove</th></tr></thead>
+<tbody>
+{chr(10).join(rows)}
+</tbody>
+</table>
+<ul class="rm-legend">
+<li><b>Find</b> The AI involved is in your register, with an owner</li>
+<li><b>Test</b> Vettor tests for the risk and records the results</li>
+<li><b>Prove</b> Signed evidence an auditor can check</li>
+</ul>
+</div>'''
+
+
+def risk_rows():
+    out = []
+    for i, (name, area, what, seen, has, ev) in enumerate(RISKS, 1):
+        steps = "".join(f'<span class="rm-step {"on" if k in has else "off"}">{word}<span class="sr-only">: {"yes" if k in has else "no"}</span></span>' for k, word in RISK_STEPS)
+        out.append(f'''<li class="rm-row" id="risk-{i}">
+<div class="rm-head"><h3>{E(name)}</h3><span class="rm-area-chip">{E(area)}</span><span class="rm-steps">{steps}</span></div>
+<p class="rm-what">{E(what)}</p>
+<p class="rm-seen"><span>Seen in</span>{E(seen)}</p>
+<p class="rm-ev"><span>Evidence you get</span>{E(ev)}</p>
+</li>''')
+    return '<ul class="rm-rows">\n' + "\n".join(out) + "\n</ul>"
+
+
+riskmap = f'''<section class="wrap page-hero">
+<div class="hero-rings" aria-hidden="true"></div>
+<a class="crumb" href="{SOL_CRUMB[1]}">{BACK}{SOL_CRUMB[0]}</a>
+<h1>AI risk map</h1>
+<p class="lead">Ten AI risks that have already hit real firms, and the evidence Vettor gives you for each: that you found the AI involved, tested it, and can prove what you decided.</p>
+{risk_matrix()}
+</section>
+<section class="wrap section" aria-labelledby="h-risks">
+<h2 id="h-risks">Each risk, and what you can show</h2>
+<p class="section-intro">Regulators and auditors ask the same things about every AI system: do you know it's there, did you test it, who owns it, and can you prove it.</p>
+{risk_rows()}
+<p class="rm-note">Vettor covers the AI your firm runs. Deepfake calls, AI-written phishing and synthetic identities are attacks on your people and processes, and need payment, identity and email controls.</p>
+</section>
+{cta("See which risks apply to your AI", "Tell us which AI tools and agents you use. We'll show you the rows of this map that apply, and the evidence you'd have for each.", "Book a demo", "/contact/?topic=demo")}'''
+page("/solutions/ai-risk-map/", "AI risk map · Robrics", "Ten AI risks that have hit real firms, from prompt injection to provider model changes, and the evidence Vettor gives you for each.", "/solutions/", riskmap)
 
 ukreg = f'''{page_hero("Show how your AI meets UK rules, and the EU AI Act where it applies", "The UK has no single AI law. The FCA, the PRA and the ICO expect firms to apply the rules they already have to AI. Vettor maps each AI system to the duties that apply, tests it, and gathers the evidence a supervisor or auditor will ask for.", [("Book a conversation", "/contact/?topic=uk-regulation")], SOL_CRUMB)}
 <section class="wrap section" aria-labelledby="h-rules">
@@ -812,7 +912,7 @@ page("/demo/", "See Vettor in action · Robrics", "Watch Vettor's discovery find
 # ---------------------------------------------------------------- sitemap
 import datetime as _dt
 LASTMOD = _dt.date.today().isoformat()
-urls = ["/", "/vettor/", "/demo/", "/solutions/", "/solutions/consumer-duty/", "/solutions/ai-discovery/", "/solutions/ai-agents/", "/solutions/uk-ai-regulation/", "/security/", "/about/", "/contact/", "/privacy/", "/cookies/", "/terms/", "/accessibility/"]
+urls = ["/", "/vettor/", "/demo/", "/solutions/", "/solutions/consumer-duty/", "/solutions/ai-discovery/", "/solutions/ai-agents/", "/solutions/ai-risk-map/", "/solutions/uk-ai-regulation/", "/security/", "/about/", "/contact/", "/privacy/", "/cookies/", "/terms/", "/accessibility/"]
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

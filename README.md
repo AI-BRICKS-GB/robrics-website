@@ -6,7 +6,7 @@ The website for **Robrics** and its product **Vettor**: a static site with one s
 |---|---|
 | `index.html` | Home page |
 | `vettor/` | The product page |
-| `solutions/` | Solutions overview, plus `consumer-duty/`, `ai-discovery/`, `ai-agents/`, `ai-risk-map/`, `uk-ai-regulation/` |
+| `solutions/` | Solutions overview, plus `consumer-duty/`, `ai-discovery/`, `ai-agents/`, `provider-watch/`, `ai-risk-map/`, `uk-ai-regulation/` |
 | `security/`, `about/` | Security and About pages |
 | `contact/` | Contact and pilots page with the enquiry form; `contact/sent/` and `contact/not-sent/` are shown when JavaScript is off |
 | `privacy/`, `cookies/`, `terms/`, `accessibility/` | Legal pages |

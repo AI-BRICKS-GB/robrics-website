@@ -387,9 +387,7 @@ fieldset + .fields { margin-top: 24px; }
   .rm-table .rm-c { width: 44px; }
   .rm-legend { flex-direction: column; }
 }
-/* Solutions index: five tiles as two over three */
+/* Solutions index: six tiles as two rows of three */
 @media (min-width: 900px) {
-  .tiles.tiles-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .tiles.tiles-5 > li { grid-column: span 2; }
-  .tiles.tiles-5 > li:nth-child(-n+2) { grid-column: span 3; }
+  .tiles.tiles-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }

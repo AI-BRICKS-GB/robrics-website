@@ -54,6 +54,7 @@ SOLUTIONS = [
  ("Consumer Duty evidence", "/solutions/consumer-duty/"),
  ("Find all your AI", "/solutions/ai-discovery/"),
  ("AI agents", "/solutions/ai-agents/"),
+ ("Provider and model watch", "/solutions/provider-watch/"),
  ("AI risk map", "/solutions/ai-risk-map/"),
  ("AI regulation for UK firms", "/solutions/uk-ai-regulation/"),
 ]
@@ -389,7 +390,7 @@ vettor = f'''{page_hero("Vettor: AI assurance for regulated firms", "Find every 
 <div class="flow" aria-hidden="true"></div>
 {tiles([
  ("pulse", "Production monitoring", "What live bots really tell customers, checked every day."),
- ("eye", "Model fingerprints", "Spot a vendor quietly changing the model behind a bot."),
+ ("eye", "Provider and model watch", "Spot a vendor changing the model, sub-processors or data location behind a tool you approved. <a href='/solutions/provider-watch/'>How it works</a>."),
  ("agent", "Agent blast radius", "What each agent could reach and do in the worst case."),
  ("doc", "Issues and AI incidents", "With owners, dates and regulator deadlines."),
  ("link", "Integrations", "Jira, ServiceNow, your SIEM, single sign-on and SCIM user provisioning."),
@@ -445,13 +446,14 @@ sol_cards = [
  ("scale", "Consumer Duty evidence", "Show your chatbots, voice bots and agents deliver good outcomes for customers, with signed evidence for your board and the FCA.", "/solutions/consumer-duty/"),
  ("radar", "Find all your AI", "Find shadow AI and AI switched on inside your software, and build one register you can trust.", "/solutions/ai-discovery/"),
  ("agent", "AI agents", "Know what your agents can reach and do, and test how they behave when someone tries to misuse them.", "/solutions/ai-agents/"),
+ ("eye", "Provider and model watch", "Know when a vendor changes the model, sub-processors or data location behind an AI tool you already approved.", "/solutions/provider-watch/"),
  ("shield", "AI risk map", "Ten AI risks that have already hit real firms, and the evidence Vettor gives you for each.", "/solutions/ai-risk-map/"),
  ("globe", "AI regulation for UK firms", "Map each AI system to Consumer Duty, model risk and UK GDPR duties, and the EU AI Act where it applies.", "/solutions/uk-ai-regulation/"),
 ]
 sol_list = "\n".join(f'<li class="tile reveal"><span class="icon">{ICON[i]}</span><h2 class="tile-h"><a class="tile-link" href="{h}">{t}</a></h2><p>{d}</p></li>' for i, t, d, h in sol_cards)
 solutions = f'''{page_hero("Solutions for the questions regulators ask", "Start with the problem in front of you. Each solution uses the same product, the same register and the same signed evidence.", None)}
 <section class="wrap section" aria-label="Solutions">
-<ul class="tiles tiles-5">
+<ul class="tiles tiles-3">
 {sol_list}
 </ul>
 </section>
@@ -494,7 +496,7 @@ discovery = f'''{page_hero("Know every AI system your firm uses", "AI arrives th
 <h2 id="h-finds">What discovery gives you</h2>
 <div class="flow" aria-hidden="true"></div>
 {feats([
- ("eye", "", "Shadow AI", "AI tools staff use without approval, and AI features switched on inside software you already pay for."),
+ ("eye", "", "Shadow AI", "AI tools staff use without approval, and AI features switched on inside software you already pay for. When a vendor changes the model or sub-processors behind one, <a href='/solutions/provider-watch/'>provider and model watch</a> opens a review."),
  ("radar", "blue", "Results by system and by computer", "What each source found, what is new and what disappeared."),
  ("link", "", "Where each AI was found", "Every source that saw it, and when."),
  ("list", "amber", "A register", "With owners, risk levels and the controls that apply."),
@@ -616,6 +618,46 @@ riskmap = f'''<section class="wrap page-hero">
 <p class="rm-note">Vettor covers the AI your firm runs. Deepfake calls, AI-written phishing and synthetic identities are attacks on your people and processes, and need payment, identity and email controls.</p>
 </section>
 {cta("See which risks apply to your AI", "Tell us which AI tools and agents you use. We'll show you the rows of this map that apply, and the evidence you'd have for each.", "Book a demo", "/contact/?topic=demo")}'''
+# ---------------------------------------------------------------- Provider and model watch
+watch = f'''{page_hero("Know when a vendor changes the AI behind your tools", "Vendors change the model, the sub-processors and where requests are processed inside products you already approved, often switched on by default. Vettor records who is behind each AI system, notices when that changes, and makes sure someone decides what to do about it.", [("Book a demo", "/contact/?topic=demo")], SOL_CRUMB)}
+<section class="wrap section" aria-labelledby="h-example">
+<div class="panel reveal">
+<h2 id="h-example">It already happened this month</h2>
+<div class="panel-body">
+<p>On 9 December 2026 Microsoft turned on Anthropic's Claude models in Microsoft 365 Copilot for UK customers. For many firms that meant a new sub-processor and a different model answering staff, inside a tool already approved.</p>
+<p>Did your firm record that change, check where the data goes, and decide whether to keep it? With Vettor, the change opens a review the day it is known, and the decision is kept as evidence.</p>
+</div>
+</div>
+</section>
+<section class="wrap section" aria-labelledby="h-how">
+<h2 id="h-how">What Vettor keeps track of</h2>
+<div class="flow" aria-hidden="true"></div>
+{feats([
+ ("people", "", "Who is behind each AI system", "The model provider, the model, the sub-processors and where requests are processed, for every AI system in your register."),
+ ("eye", "blue", "How each fact was checked", "Labelled as seen in logs, taken from the vendor's sub-processor list, confirmed by an administrator, or not yet confirmed, with the date of the last check."),
+ ("radar", "amber", "Changes as they happen", "Vendor announcements and new versions of sub-processor lists are compared with what you approved. An AI company added opens a review."),
+ ("shield", "", "A decision for every change", "Keep, restrict or switch off, with the privacy assessment, supplier record and retest recorded, and a second person to confirm."),
+])}
+</section>
+<section class="wrap section" aria-labelledby="h-who">
+<div class="panel reveal">
+<h2 id="h-who">Who it helps</h2>
+<div class="panel-body">
+{checks([
+ ("Data protection officers:", "a new sub-processor or data location is flagged before it becomes a surprise."),
+ ("Third-party and outsourcing risk:", "one record of which suppliers' AI the firm relies on, and what changed."),
+ ("Risk and compliance:", "evidence that changes to approved AI were reviewed, by whom and when."),
+], single=True)}
+</div>
+</div>
+</section>
+<section class="wrap section" aria-labelledby="h-data2">
+<h2 id="h-data2">Read-only towards vendors, nothing sent to Robrics</h2>
+<p class="section-intro">Vettor never changes a vendor setting. Your team uploads vendors' sub-processor lists, or, if you switch it on, Vettor downloads the vendors' public pages from addresses you list. Nothing about your firm goes to Robrics or to the vendor.</p>
+</section>
+{cta("See the changes behind your AI tools", "Tell us which AI tools your firm has approved. We'll show you what Vettor would record for each, and what changed recently.", "Book a demo", "/contact/?topic=demo")}'''
+page("/solutions/provider-watch/", "Provider and model watch · Robrics", "Know when a vendor changes the model, sub-processors or data location behind an AI tool you approved, and record what you decided.", "/solutions/", watch)
+
 page("/solutions/ai-risk-map/", "AI risk map · Robrics", "Ten AI risks that have hit real firms, from prompt injection to provider model changes, and the evidence Vettor gives you for each.", "/solutions/", riskmap)
 
 ukreg = f'''{page_hero("Show how your AI meets UK rules, and the EU AI Act where it applies", "The UK has no single AI law. The FCA, the PRA and the ICO expect firms to apply the rules they already have to AI. Vettor maps each AI system to the duties that apply, tests it, and gathers the evidence a supervisor or auditor will ask for.", [("Book a conversation", "/contact/?topic=uk-regulation")], SOL_CRUMB)}
@@ -626,7 +668,7 @@ ukreg = f'''{page_hero("Show how your AI meets UK rules, and the EU AI Act where
  ("scale", "", "Consumer Duty", "Tests of how chatbots and voice bots treat customers, including customers in vulnerable circumstances, with signed results for the board report."),
  ("list", "blue", "Model risk (PRA SS1/23)", "An inventory of AI models with owners, risk tiers, validation evidence and review dates."),
  ("lock", "", "Data protection (UK GDPR)", "What personal data each AI system handles, where it goes, and the checks on automated decisions."),
- ("link", "blue", "Third-party AI", "Which suppliers' AI your firm relies on, for outsourcing and operational resilience rules."),
+ ("link", "blue", "Third-party AI", "Which suppliers' AI your firm relies on, for outsourcing and operational resilience rules, and a recorded decision whenever a supplier changes the model, sub-processors or data location. See <a href='/solutions/provider-watch/'>provider and model watch</a>."),
  ("globe", "amber", "EU AI Act, if you serve EU customers", "Each system classified, the obligations and their dates listed, and the evidence gathered. Rules for high-risk systems apply from 2 December 2027."),
 ])}
 <p class="note">EU AI Act dates as amended by Regulation (EU) 2026/1744. This page is not legal advice.</p>
@@ -645,10 +687,21 @@ security = f'''{page_hero("Security is the product", "Vettor needs read access t
 <div class="panel-body">
 {checks([
  "Vettor is installed in your environment: one server, Kubernetes, or your own cloud account.",
- "It works without internet access. No telemetry. Robrics never hosts or receives your data; the only link is the licence file.",
+ "It works without internet access. No telemetry. Robrics never hosts or receives your data.",
 ], single=True)}
 </div>
 </div>
+</section>
+<section class="wrap section" aria-labelledby="h-outbound">
+<h2 id="h-outbound">Connections you choose</h2>
+<p class="section-intro">Nothing is ever sent to Robrics. Separately, some features reach out to systems you name. Each one is off until you set it up, limited to the addresses you allow, and recorded in the activity log.</p>
+<div class="flow" aria-hidden="true"></div>
+{tiles([
+ ("agent", "The AI you test", "Chatbots, voice bots and agents you ask Vettor to test, and the model you choose for grading answers."),
+ ("server", "The systems you connect", "Microsoft 365, Google Workspace, Okta, AWS, Azure, GitHub and others, read-only, normally through your proxy."),
+ ("globe", "Vendors' public pages", "If you switch it on, Vettor downloads the public sub-processor lists of vendors you name. The requests carry nothing about your firm."),
+ ("shield", "Signed updates", "Updates to Vettor's AI catalogue, if you set an update address. Without one, you upload the signed file yourself."),
+], icons=True)}
 </section>
 <section class="wrap section" aria-labelledby="h-access">
 <h2 id="h-access">Access kept to the minimum, and checked</h2>
@@ -912,7 +965,7 @@ page("/demo/", "See Vettor in action · Robrics", "Watch Vettor's discovery find
 # ---------------------------------------------------------------- sitemap
 import datetime as _dt
 LASTMOD = _dt.date.today().isoformat()
-urls = ["/", "/vettor/", "/demo/", "/solutions/", "/solutions/consumer-duty/", "/solutions/ai-discovery/", "/solutions/ai-agents/", "/solutions/ai-risk-map/", "/solutions/uk-ai-regulation/", "/security/", "/about/", "/contact/", "/privacy/", "/cookies/", "/terms/", "/accessibility/"]
+urls = ["/", "/vettor/", "/demo/", "/solutions/", "/solutions/consumer-duty/", "/solutions/ai-discovery/", "/solutions/ai-agents/", "/solutions/provider-watch/", "/solutions/ai-risk-map/", "/solutions/uk-ai-regulation/", "/security/", "/about/", "/contact/", "/privacy/", "/cookies/", "/terms/", "/accessibility/"]
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

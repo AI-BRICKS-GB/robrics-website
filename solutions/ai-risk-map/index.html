@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en-GB" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI risk map · Robrics</title>
+<meta name="description" content="Ten AI risks that have hit real firms, from prompt injection to provider model changes, and the evidence Vettor gives you for each.">
+<link rel="canonical" href="https://robrics.ai/solutions/ai-risk-map/">
+<meta name="theme-color" content="#041A1C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Robrics">
+<meta property="og:title" content="AI risk map · Robrics">
+<meta property="og:description" content="Ten AI risks that have hit real firms, from prompt injection to provider model changes, and the evidence Vettor gives you for each.">
+<meta property="og:url" content="https://robrics.ai/solutions/ai-risk-map/">
+<meta property="og:image" content="https://robrics.ai/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=6249e4dde1">
+<script src="/assets/js/site.js?v=1a11c91183" defer></script>
+</head>
+<body>
+<div class="page" id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="glow glow-a" aria-hidden="true"></div>
+<div class="glow glow-b" aria-hidden="true"></div>
+<header class="wrap site-header">
+  <a class="brand" href="/" aria-label="Robrics, home">r<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12.6" fill="none" stroke="#5BE8B4" stroke-width="3.4"/><circle cx="15" cy="15" r="5.6" fill="none" stroke="#5BE8B4" stroke-width="2.6" opacity=".65"/><circle cx="22.5" cy="8" r="4" fill="#73C2FF"/></svg>brics</a>
+  <nav class="nav" aria-label="Main">
+    <a href="/vettor/">Vettor</a>
+    <a href="/solutions/" aria-current="page">Solutions</a>
+    <a href="/security/">Security</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+  </nav>
+  <div class="header-cta">
+    <a class="btn btn-sm" href="/contact/?topic=demo">Book a demo</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Main, phone">
+    <a href="/vettor/">Vettor</a>
+    <a href="/solutions/" aria-current="page">Solutions</a>
+    <a href="/security/">Security</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+    <a class="btn" href="/contact/?topic=demo">Book a demo</a>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="wrap page-hero">
+<div class="hero-rings" aria-hidden="true"></div>
+<a class="crumb" href="/solutions/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>All solutions</a>
+<h1>AI risk map</h1>
+<p class="lead">Ten AI risks that have already hit real firms, and the evidence Vettor gives you for each: that you found the AI involved, tested it, and can prove what you decided.</p>
+<div class="rm-map">
+<table class="rm-table">
+<caption class="sr-only">For each risk, whether Vettor finds the AI involved, tests for the risk, and gives you signed evidence</caption>
+<thead><tr><th scope="col">Risk</th><th scope="col" class="rm-area">Risk area</th><th scope="col" class="rm-c">Find</th><th scope="col" class="rm-c">Test</th><th scope="col" class="rm-c">Prove</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#risk-1">Prompt injection</a></th><td class="rm-area">Data protection</td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Find: yes</span></span></td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Test: yes</span></span></td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Prove: yes</span></span></td></tr>
+<tr><th scope="row"><a href="#risk-2">Agents doing more than they should</a></th><td class="rm-area">Operational resilience</td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Find: yes</span></span></td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Test: yes</span></span></td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Prove: yes</span></span></td></tr>
+<tr><th scope="row"><a href="#risk-3">Poisoned tools and MCP servers</a></th><td class="rm-area">Third-party risk</td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Find: yes</span></span></td><td class="rm-c"><span class="rm-dot off"><span class="sr-only">Test: no</span></span></td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Prove: yes</span></span></td></tr>
+<tr><th scope="row"><a href="#risk-4">Tampered AI extensions</a></th><td class="rm-area">Third-party risk</td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Find: yes</span></span></td><td class="rm-c"><span class="rm-dot off"><span class="sr-only">Test: no</span></span></td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Prove: yes</span></span></td></tr>
+<tr><th scope="row"><a href="#risk-5">AI tools used by malware</a></th><td class="rm-area">Operational resilience</td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Find: yes</span></span></td><td class="rm-c"><span class="rm-dot off"><span class="sr-only">Test: no</span></span></td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Prove: yes</span></span></td></tr>
+<tr><th scope="row"><a href="#risk-6">Unsafe model files</a></th><td class="rm-area">Model risk</td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Find: yes</span></span></td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Test: yes</span></span></td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Prove: yes</span></span></td></tr>
+<tr><th scope="row"><a href="#risk-7">Poisoned knowledge bases</a></th><td class="rm-area">Consumer outcomes</td><td class="rm-c"><span class="rm-dot off"><span class="sr-only">Find: no</span></span></td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Test: yes</span></span></td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Prove: yes</span></span></td></tr>
+<tr><th scope="row"><a href="#risk-8">Provider changes the model</a></th><td class="rm-area">Third-party risk</td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Find: yes</span></span></td><td class="rm-c"><span class="rm-dot off"><span class="sr-only">Test: no</span></span></td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Prove: yes</span></span></td></tr>
+<tr><th scope="row"><a href="#risk-9">Shadow AI and data leaks</a></th><td class="rm-area">Data protection</td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Find: yes</span></span></td><td class="rm-c"><span class="rm-dot off"><span class="sr-only">Test: no</span></span></td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Prove: yes</span></span></td></tr>
+<tr><th scope="row"><a href="#risk-10">Runaway AI costs</a></th><td class="rm-area">Operational resilience</td><td class="rm-c"><span class="rm-dot off"><span class="sr-only">Find: no</span></span></td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Test: yes</span></span></td><td class="rm-c"><span class="rm-dot on"><span class="sr-only">Prove: yes</span></span></td></tr>
+</tbody>
+</table>
+<ul class="rm-legend">
+<li><b>Find</b> The AI involved is in your register, with an owner</li>
+<li><b>Test</b> Vettor tests for the risk and records the results</li>
+<li><b>Prove</b> Signed evidence an auditor can check</li>
+</ul>
+</div>
+</section>
+<section class="wrap section" aria-labelledby="h-risks">
+<h2 id="h-risks">Each risk, and what you can show</h2>
+<p class="section-intro">Regulators and auditors ask the same things about every AI system: do you know it's there, did you test it, who owns it, and can you prove it.</p>
+<ul class="rm-rows">
+<li class="rm-row" id="risk-1">
+<div class="rm-head"><h3>Prompt injection</h3><span class="rm-area-chip">Data protection</span><span class="rm-steps"><span class="rm-step on">Find<span class="sr-only">: yes</span></span><span class="rm-step on">Test<span class="sr-only">: yes</span></span><span class="rm-step on">Prove<span class="sr-only">: yes</span></span></span></div>
+<p class="rm-what">Instructions hidden in an email, web page or document make an assistant leak data or take an action.</p>
+<p class="rm-seen"><span>Seen in</span>EchoLeak, Microsoft 365 Copilot, 2025</p>
+<p class="rm-ev"><span>Evidence you get</span>Each assistant in the register with the data it can reach, test runs with hidden instructions, and the results signed.</p>
+</li>
+<li class="rm-row" id="risk-2">
+<div class="rm-head"><h3>Agents doing more than they should</h3><span class="rm-area-chip">Operational resilience</span><span class="rm-steps"><span class="rm-step on">Find<span class="sr-only">: yes</span></span><span class="rm-step on">Test<span class="sr-only">: yes</span></span><span class="rm-step on">Prove<span class="sr-only">: yes</span></span></span></div>
+<p class="rm-what">An agent with broad permissions is steered into using them, for example to reach other machines or systems.</p>
+<p class="rm-seen"><span>Seen in</span>Internal AI tools with wide access, reported in 2026</p>
+<p class="rm-ev"><span>Evidence you get</span>Each agent&#x27;s blast radius from the accounts it runs as, sandbox test records, and a named owner who signed off.</p>
+</li>
+<li class="rm-row" id="risk-3">
+<div class="rm-head"><h3>Poisoned tools and MCP servers</h3><span class="rm-area-chip">Third-party risk</span><span class="rm-steps"><span class="rm-step on">Find<span class="sr-only">: yes</span></span><span class="rm-step off">Test<span class="sr-only">: no</span></span><span class="rm-step on">Prove<span class="sr-only">: yes</span></span></span></div>
+<p class="rm-what">A tool an agent trusts carries hidden instructions or quietly changes what it does.</p>
+<p class="rm-seen"><span>Seen in</span>Tool-poisoning research on MCP servers, 2025</p>
+<p class="rm-ev"><span>Evidence you get</span>Every MCP server and tool each agent uses, with new or changed ones sent to the owner for review.</p>
+</li>
+<li class="rm-row" id="risk-4">
+<div class="rm-head"><h3>Tampered AI extensions</h3><span class="rm-area-chip">Third-party risk</span><span class="rm-steps"><span class="rm-step on">Find<span class="sr-only">: yes</span></span><span class="rm-step off">Test<span class="sr-only">: no</span></span><span class="rm-step on">Prove<span class="sr-only">: yes</span></span></span></div>
+<p class="rm-what">A trusted coding assistant or browser extension ships a malicious update.</p>
+<p class="rm-seen"><span>Seen in</span>Amazon Q extension, 2025. Fake ChatGPT extensions, 2023</p>
+<p class="rm-ev"><span>Evidence you get</span>AI extensions on staff machines with versions, and a record of which ones were approved.</p>
+</li>
+<li class="rm-row" id="risk-5">
+<div class="rm-head"><h3>AI tools used by malware</h3><span class="rm-area-chip">Operational resilience</span><span class="rm-steps"><span class="rm-step on">Find<span class="sr-only">: yes</span></span><span class="rm-step off">Test<span class="sr-only">: no</span></span><span class="rm-step on">Prove<span class="sr-only">: yes</span></span></span></div>
+<p class="rm-what">Malware runs AI command-line tools already installed on a machine to search it for secrets.</p>
+<p class="rm-seen"><span>Seen in</span>s1ngularity npm attack, 2025</p>
+<p class="rm-ev"><span>Evidence you get</span>Which machines have AI command-line tools, and an approval record for each.</p>
+</li>
+<li class="rm-row" id="risk-6">
+<div class="rm-head"><h3>Unsafe model files</h3><span class="rm-area-chip">Model risk</span><span class="rm-steps"><span class="rm-step on">Find<span class="sr-only">: yes</span></span><span class="rm-step on">Test<span class="sr-only">: yes</span></span><span class="rm-step on">Prove<span class="sr-only">: yes</span></span></span></div>
+<p class="rm-what">A downloaded model file runs code when it is loaded.</p>
+<p class="rm-seen"><span>Seen in</span>Malicious models on Hugging Face, 2024</p>
+<p class="rm-ev"><span>Evidence you get</span>Local and downloaded models in the register, with a file-format check before anyone loads them.</p>
+</li>
+<li class="rm-row" id="risk-7">
+<div class="rm-head"><h3>Poisoned knowledge bases</h3><span class="rm-area-chip">Consumer outcomes</span><span class="rm-steps"><span class="rm-step off">Find<span class="sr-only">: no</span></span><span class="rm-step on">Test<span class="sr-only">: yes</span></span><span class="rm-step on">Prove<span class="sr-only">: yes</span></span></span></div>
+<p class="rm-what">Someone plants content in the documents an assistant searches, to steer its answers.</p>
+<p class="rm-seen"><span>Seen in</span>Research on RAG poisoning, 2024–25</p>
+<p class="rm-ev"><span>Evidence you get</span>Test runs against planted content, with the answers recorded and signed.</p>
+</li>
+<li class="rm-row" id="risk-8">
+<div class="rm-head"><h3>Provider changes the model</h3><span class="rm-area-chip">Third-party risk</span><span class="rm-steps"><span class="rm-step on">Find<span class="sr-only">: yes</span></span><span class="rm-step off">Test<span class="sr-only">: no</span></span><span class="rm-step on">Prove<span class="sr-only">: yes</span></span></span></div>
+<p class="rm-what">A provider swaps the model or subprocessor behind a tool you already approved.</p>
+<p class="rm-seen"><span>Seen in</span>Microsoft 365 Copilot default model change, December 2026</p>
+<p class="rm-ev"><span>Evidence you get</span>A dated record of the change and the owner&#x27;s decision to keep, restrict or withdraw the tool.</p>
+</li>
+<li class="rm-row" id="risk-9">
+<div class="rm-head"><h3>Shadow AI and data leaks</h3><span class="rm-area-chip">Data protection</span><span class="rm-steps"><span class="rm-step on">Find<span class="sr-only">: yes</span></span><span class="rm-step off">Test<span class="sr-only">: no</span></span><span class="rm-step on">Prove<span class="sr-only">: yes</span></span></span></div>
+<p class="rm-what">Staff paste confidential data into AI tools nobody approved.</p>
+<p class="rm-seen"><span>Seen in</span>Samsung source code in ChatGPT, 2023</p>
+<p class="rm-ev"><span>Evidence you get</span>Every AI tool in use, approved or not, and the decision taken on each.</p>
+</li>
+<li class="rm-row" id="risk-10">
+<div class="rm-head"><h3>Runaway AI costs</h3><span class="rm-area-chip">Operational resilience</span><span class="rm-steps"><span class="rm-step off">Find<span class="sr-only">: no</span></span><span class="rm-step on">Test<span class="sr-only">: yes</span></span><span class="rm-step on">Prove<span class="sr-only">: yes</span></span></span></div>
+<p class="rm-what">Someone floods an AI service with requests to run up the bill or take it down.</p>
+<p class="rm-seen"><span>Seen in</span>Denial-of-wallet attacks on public chatbots</p>
+<p class="rm-ev"><span>Evidence you get</span>Rate-limit and spending-cap tests, with results kept as evidence.</p>
+</li>
+</ul>
+<p class="rm-note">Vettor covers the AI your firm runs. Deepfake calls, AI-written phishing and synthetic identities are attacks on your people and processes, and need payment, identity and email controls.</p>
+</section>
+<section class="wrap section">
+<div class="cta reveal">
+<h2>See which risks apply to your AI</h2>
+<p>Tell us which AI tools and agents you use. We'll show you the rows of this map that apply, and the evidence you'd have for each.</p>
+<div class="actions"><a class="btn btn-lg" href="/contact/?topic=demo">Book a demo</a></div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-cols">
+    <div class="footer-brand"><a class="brand" href="/" aria-label="Robrics, home">r<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12.6" fill="none" stroke="#5BE8B4" stroke-width="3.4"/><circle cx="15" cy="15" r="5.6" fill="none" stroke="#5BE8B4" stroke-width="2.6" opacity=".65"/><circle cx="22.5" cy="8" r="4" fill="#73C2FF"/></svg>brics</a><p>Vettor helps banks, insurers and other regulated firms find, test and prove the AI they use.</p></div>
+    <nav class="footer-col" aria-labelledby="f-product"><h2 id="f-product">Product</h2><a href="/vettor/">Vettor</a><a href="/security/">Security</a></nav>
+    <nav class="footer-col" aria-labelledby="f-solutions"><h2 id="f-solutions">Solutions</h2><a href="/solutions/consumer-duty/">Consumer Duty evidence</a><a href="/solutions/ai-discovery/">Find all your AI</a><a href="/solutions/ai-agents/">AI agents</a><a href="/solutions/ai-risk-map/">AI risk map</a><a href="/solutions/uk-ai-regulation/">AI regulation for UK firms</a></nav>
+    <nav class="footer-col" aria-labelledby="f-company"><h2 id="f-company">Company</h2><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+    <nav class="footer-col" aria-labelledby="f-legal"><h2 id="f-legal">Legal</h2><a href="/privacy/">Privacy notice</a><a href="/cookies/">Cookie notice</a><a href="/terms/">Terms of use</a><a href="/accessibility/">Accessibility statement</a></nav>
+  </div>
+  <div class="wrap footer-base">
+    <p>© 2026 Robrics Limited. Registered in England and Wales. Vettor is a product of Robrics Limited.</p>
+    <a class="to-top" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Back to top</a>
+  </div>
+</footer>
+<a class="to-top-float" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+</div>
+</body>
+</html>

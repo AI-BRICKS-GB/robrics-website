@@ -390,7 +390,7 @@ vettor = f'''{page_hero("Vettor: AI assurance for regulated firms", "Find every 
 <div class="flow" aria-hidden="true"></div>
 {tiles([
  ("pulse", "Production monitoring", "What live bots really tell customers, checked every day."),
- ("eye", "Model fingerprints", "Spot a vendor quietly changing the model behind a bot."),
+ ("eye", "Provider and model watch", "Spot a vendor changing the model, sub-processors or data location behind a tool you approved. <a href='/solutions/provider-watch/'>How it works</a>."),
  ("agent", "Agent blast radius", "What each agent could reach and do in the worst case."),
  ("doc", "Issues and AI incidents", "With owners, dates and regulator deadlines."),
  ("link", "Integrations", "Jira, ServiceNow, your SIEM, single sign-on and SCIM user provisioning."),
@@ -496,7 +496,7 @@ discovery = f'''{page_hero("Know every AI system your firm uses", "AI arrives th
 <h2 id="h-finds">What discovery gives you</h2>
 <div class="flow" aria-hidden="true"></div>
 {feats([
- ("eye", "", "Shadow AI", "AI tools staff use without approval, and AI features switched on inside software you already pay for."),
+ ("eye", "", "Shadow AI", "AI tools staff use without approval, and AI features switched on inside software you already pay for. When a vendor changes the model or sub-processors behind one, <a href='/solutions/provider-watch/'>provider and model watch</a> opens a review."),
  ("radar", "blue", "Results by system and by computer", "What each source found, what is new and what disappeared."),
  ("link", "", "Where each AI was found", "Every source that saw it, and when."),
  ("list", "amber", "A register", "With owners, risk levels and the controls that apply."),
@@ -668,7 +668,7 @@ ukreg = f'''{page_hero("Show how your AI meets UK rules, and the EU AI Act where
  ("scale", "", "Consumer Duty", "Tests of how chatbots and voice bots treat customers, including customers in vulnerable circumstances, with signed results for the board report."),
  ("list", "blue", "Model risk (PRA SS1/23)", "An inventory of AI models with owners, risk tiers, validation evidence and review dates."),
  ("lock", "", "Data protection (UK GDPR)", "What personal data each AI system handles, where it goes, and the checks on automated decisions."),
- ("link", "blue", "Third-party AI", "Which suppliers' AI your firm relies on, for outsourcing and operational resilience rules."),
+ ("link", "blue", "Third-party AI", "Which suppliers' AI your firm relies on, for outsourcing and operational resilience rules, and a recorded decision whenever a supplier changes the model, sub-processors or data location. See <a href='/solutions/provider-watch/'>provider and model watch</a>."),
  ("globe", "amber", "EU AI Act, if you serve EU customers", "Each system classified, the obligations and their dates listed, and the evidence gathered. Rules for high-risk systems apply from 2 December 2027."),
 ])}
 <p class="note">EU AI Act dates as amended by Regulation (EU) 2026/1744. This page is not legal advice.</p>

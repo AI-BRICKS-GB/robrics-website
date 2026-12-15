@@ -46,7 +46,7 @@ ICON = {
 CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
 UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
 BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>'
-LOGO_O = '<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12.6" fill="none" stroke="#5BE8B4" stroke-width="3.4"/><circle cx="15" cy="15" r="5.6" fill="none" stroke="#5BE8B4" stroke-width="2.6" opacity=".65"/><circle cx="22.5" cy="8" r="4" fill="#73C2FF"/></svg>'
+LOGO_O = '<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12.6" fill="none" stroke="#14A07C" stroke-width="3.4"/><circle cx="15" cy="15" r="5.6" fill="none" stroke="#14A07C" stroke-width="2.6" opacity=".65"/><circle cx="22.5" cy="8" r="4" fill="#3D9BE9"/></svg>'
 BRAND = f'<a class="brand" href="/" aria-label="Robrics, home">r{LOGO_O}brics</a>'
 
 NAV = [("Vettor", "/vettor/"), ("Solutions", "/solutions/"), ("Security", "/security/"), ("About", "/about/"), ("Contact", "/contact/")]
@@ -100,6 +100,7 @@ def footer():
 <a class="to-top-float" href="#top" aria-label="Back to top">{UP}</a>'''
 
 
+
 def page(path, title, desc, section, body, glow_b=True, noindex=False, ld=None):
     canon = SITE + path
     # structured data for search engines (a data block: not run as script, so the CSP is unchanged)
@@ -116,7 +117,7 @@ def page(path, title, desc, section, body, glow_b=True, noindex=False, ld=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">{robots}{canon_tag}
-<meta name="theme-color" content="#041A1C">
+<meta name="theme-color" content="#F3F7F6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Robrics">
 <meta property="og:title" content="{E(title)}">
@@ -131,7 +132,7 @@ def page(path, title, desc, section, body, glow_b=True, noindex=False, ld=None):
 <script src="/assets/js/site.js?v={JS_V}" defer></script>{ldj}
 </head>
 <body>
-<div class="page" id="top">
+<div class="page light" id="top">
 <a class="skip" href="#main">Skip to content</a>
 <div class="glow glow-a" aria-hidden="true"></div>{gb}
 {header(section)}

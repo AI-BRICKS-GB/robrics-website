@@ -391,3 +391,62 @@ fieldset + .fields { margin-top: 24px; }
 @media (min-width: 900px) {
   .tiles.tiles-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Light site (Dec 2026): the whole site is light; the animated pieces (the radar, the spinning rings on page
+   heroes and the closing call to action) stay dark. .light switches the colour tokens for everything inside it. */
+.light {
+  --ground: #F3F7F6; --ground-2: #E8EFED; --ink: #0C2426; --ink-2: #23403F; --muted: #4E6768; --muted-2: #5B7374;
+  --green: #0A7C5F; --green-hi: #065A45; --blue: #1F6FB8; --amber: #A8650B;
+  --line: rgba(12, 36, 38, .11); --line-2: rgba(12, 36, 38, .2); --glass: #FFFFFF;
+  background: var(--ground); color: var(--ink); color-scheme: light;
+}
+/* a faint 60px grid, as in the LinkedIn clips */
+.page.light { background-image: repeating-linear-gradient(0deg, transparent 0 59px, rgba(12, 36, 38, .05) 59px 60px), repeating-linear-gradient(90deg, transparent 0 59px, rgba(12, 36, 38, .05) 59px 60px); background-position: center top; }
+.light .site-footer { background-color: var(--ground-2); }
+body:has(.page.light) { background: #F3F7F6; }
+.light .glow-a { background: radial-gradient(circle, rgba(47, 211, 163, .14), rgba(243, 247, 246, 0) 60%); }
+.light .glow-b { background: radial-gradient(circle, rgba(115, 194, 255, .10), rgba(243, 247, 246, 0) 60%); }
+.light .nav a { color: var(--ink-2); }
+.light .nav a:hover, .light .nav a[aria-current="page"] { color: var(--ink); }
+.light .skip { color: #fff; }
+.light .btn { background: var(--green); color: #fff; }
+.light .btn:hover { color: #fff; background: var(--green-hi); box-shadow: 0 8px 24px rgba(10, 124, 95, .22); }
+.light .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line-2); }
+.light .btn-ghost:hover { color: var(--ink); background: #fff; border-color: var(--green); box-shadow: none; }
+.light .panel, .light .feat, .light .rm-map, .light .compare-col, .light .form-card, .light .faq details, .light .shot, .light .trust li { background: #fff; box-shadow: 0 1px 2px rgba(12, 36, 38, .05); }
+.light .feat:hover { background: #F7FCFA; border-color: rgba(10, 124, 95, .35); }
+.light .tile { background: linear-gradient(160deg, #E6F6F0, #fff); border-color: rgba(10, 124, 95, .22); }
+.light .tile:nth-child(even) { background: linear-gradient(160deg, #E7F0FA, #fff); border-color: rgba(31, 111, 184, .2); }
+.light .icon, .light .trust-i { background: #E3F4EE; } .light .icon.blue { background: #E5EEF8; } .light .icon.amber { background: #FBF0DE; }
+.light .flow { opacity: .5; }
+.light .compare-col.us { background: #F2FAF7; border-color: rgba(10, 124, 95, .45); }
+.light .rm-dot.on { box-shadow: none; }
+.light .rm-step.on { background: #E6F6F0; border-color: rgba(10, 124, 95, .4); }
+.light .rm-note { background: #EEF4FB; }
+.light .field input, .light .field select, .light .field textarea { background: #fff; }
+.light .field select option { background: #fff; color: var(--ink); }
+.light .field input::placeholder, .light .field textarea::placeholder { color: #7A8E8E; }
+.light .field [aria-invalid="true"] { border-color: #C2410C; }
+.light .field-error { color: #B42318; }
+.light .alert { background: #FEF3F2; border-color: #FDA29B; color: #912018; }
+.light .pill input:checked + span { background: #E6F6F0; }
+.light .pilot-box { background: #fff; border-color: rgba(10, 124, 95, .35); box-shadow: 0 1px 2px rgba(12, 36, 38, .05); }
+.light .pilot-box .foot { border-top-color: var(--line); }
+.light .site-footer { background: var(--ground-2); }
+.light .mobile-menu { background: #fff; box-shadow: 0 30px 60px rgba(12, 36, 38, .18); }
+.light .mobile-menu a[aria-current="page"] { background: #E6F6F0; }
+.light .mobile-menu .btn { color: #fff; }
+/* the animated pieces keep the dark colours */
+.light .radar, .light .cta {
+  --ground: #041A1C; --ink: #E6FFF7; --ink-2: #CBEDE2; --muted: #A7D2C6; --muted-2: #95C2B5; --green: #5BE8B4; --green-hi: #B5FFE2;
+  --line: rgba(191, 227, 216, .16); --line-2: rgba(191, 227, 216, .3); color: var(--ink); color-scheme: dark;
+}
+.light .radar { box-shadow: 0 30px 80px rgba(4, 26, 28, .22), inset 0 0 60px rgba(47, 211, 163, .12); }
+.light .hero-rings { background: radial-gradient(circle, #0A3232, #041A1C 70%); border-color: rgba(91, 232, 180, .35); opacity: 1; box-shadow: 0 30px 80px rgba(4, 26, 28, .18); }
+.light .cta .btn { background: var(--green); color: var(--ground); }
+.light .cta .btn:hover { background: var(--green); color: var(--ground); box-shadow: 0 0 36px rgba(91, 232, 180, .4); }
+.light .cta .btn-ghost { background: rgba(255, 255, 255, .04); color: var(--ink); }
+.to-top-float { background: rgba(4, 26, 28, .9); color: #E6FFF7; border-color: rgba(191, 227, 216, .3); }
+.light .hero-rings { top: 10px; right: -70px; width: 300px; height: 300px; }
+@media (max-width: 1200px) { .light .hero-rings { width: 220px; height: 220px; right: -110px; top: 20px; } }
+@media (max-width: 760px) { .light .hero-rings { display: none; } .trust-wrap { margin-top: 28px; } }

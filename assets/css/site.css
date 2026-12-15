@@ -450,3 +450,9 @@ body:has(.page.light) { background: #F3F7F6; }
 .light .hero-rings { top: 10px; right: -70px; width: 300px; height: 300px; }
 @media (max-width: 1200px) { .light .hero-rings { width: 220px; height: 220px; right: -110px; top: 20px; } }
 @media (max-width: 760px) { .light .hero-rings { display: none; } .trust-wrap { margin-top: 28px; } }
+/* demo video (/watch/) */
+.video-shot video { display: block; width: 100%; height: auto; border-radius: 14px; background: #0C2426; }
+.transcript { max-width: 980px; margin: 22px auto 0; padding: 0 4px; }
+.transcript summary { cursor: pointer; font-weight: 500; color: var(--green); }
+.transcript div { margin-top: 12px; color: var(--ink-2); }
+.transcript p + p { margin-top: 10px; }

@@ -945,7 +945,7 @@ lost = f'''<section class="wrap lost">
 </section>'''
 page("/404.html", "Page not found · Robrics", "This page does not exist.", "", lost, glow_b=False, noindex=True)
 
-demo = f'''{page_hero("See Vettor find the AI in a firm", "This is Vettor's discovery running in a demo bank: each connected system is read, and every AI tool, feature and agent it finds appears as it lands. A demo shows you the rest on your own questions.", [("Book a demo", "/contact/?topic=demo"), ("How Vettor runs", "/vettor/#how-it-runs")])}
+demo = f'''{page_hero("See Vettor find the AI in a firm", "This is Vettor's discovery running in a demo bank: each connected system is read, and every AI tool, feature and agent it finds appears as it lands. A demo shows you the rest on your own questions.", [("Book a demo", "/contact/?topic=demo"), ("Watch the 2-minute video", "/watch/")])}
 <section class="wrap section demo-run">
 <figure class="shot reveal"><picture>
 <source media="(prefers-reduced-motion: reduce)" srcset="/assets/img/discovery-run-still.webp?v={_ver('assets/img/discovery-run-still.webp')}">
@@ -963,10 +963,25 @@ demo = f'''{page_hero("See Vettor find the AI in a firm", "This is Vettor's disc
 {cta("Book a 30-minute demo", "Tell us a little about your AI. We will set up a walkthrough at a time that suits you.", "Book a demo", "/contact/?topic=demo")}'''
 page("/demo/", "See Vettor in action · Robrics", "Watch Vettor's discovery find AI in a demo bank, then book a 30-minute walkthrough.", "/vettor/", demo)
 
+# ---------------------------------------------------------------- watch (demo video)
+TRANSCRIPT = '<p>Vettor, by Robrics. It finds the AI a firm uses, tests the AI its customers talk to, and proves it.</p><p>Banks and insurers are being asked three questions about their AI. Which AI do you use? Did you test it? And can you prove it? It is getting harder, because AI now arrives inside software firms already pay for, and suppliers change the models behind it without notice.</p><p>Vettor runs inside the firm&#x27;s own environment. Home shows what needs attention across finding, governing, testing and operating AI.</p><p>It connects read-only to Microsoft 365, cloud accounts, code repositories, company laptops and agent platforms.</p><p>It recognises over 150 AI products, features and agents, including AI switched on inside existing software.</p><p>One register of every AI system: an owner, a risk level, an approval decision and the controls that apply.</p><p>When a supplier changes the model behind a tool, Vettor flags it and asks the owner to decide: keep, restrict or withdraw.</p><p>Each bot gets a test plan for its markets. An AI grader, calibrated against human-labelled answers, judges every reply.</p><p>A bereaved customer got a scripted brush-off. Vettor fails the reply, says why, and opens an issue with an owner and a due date.</p><p>A signed test report maps the results to the rules that apply, such as the FCA Consumer Duty, so an auditor can check them.</p><p>Every decision and change is kept in a tamper-evident activity log.</p><p>Leaders see AI risk against the firm&#x27;s appetite, and the decisions waiting for the committee.</p><p>Vettor is ready for pilots with UK firms. It runs in your own environment, and nothing is sent to Robrics. Find out more at robrics.ai.</p>'
+watch_video = f'''{page_hero("Watch Vettor in two and a half minutes", "Vettor finds the AI a firm uses, tests the AI its customers talk to, and keeps evidence auditors can check. This walkthrough uses a fictional demo bank.", [("Book a demo", "/contact/?topic=demo"), ("Read the security overview", "/security/")])}
+<section class="wrap section demo-run">
+<figure class="shot video-shot">
+<video controls playsinline preload="metadata" width="1920" height="1080" poster="/assets/img/vettor-demo-poster.webp?v={_ver('assets/img/vettor-demo-poster.webp')}">
+<source src="/assets/video/vettor-demo.mp4?v={_ver('assets/video/vettor-demo.mp4')}" type="video/mp4">
+Your browser cannot play this video. <a href="/assets/video/vettor-demo.mp4">Download it (MP4, 19 MB)</a>.
+</video>
+<figcaption>2 min 28 s, narrated, with subtitles. Demo data: Northbridge Bank is fictional.</figcaption></figure>
+<details class="transcript"><summary>Read the transcript</summary><div>{TRANSCRIPT}</div></details>
+</section>
+{cta("See it on your own AI", "A six-week pilot in your environment, with a signed evidence pack at the end.", "Book a demo", "/contact/?topic=pilot")}'''
+page("/watch/", "Watch Vettor in action · Robrics", "A two-and-a-half-minute narrated walkthrough of Vettor: finding AI, governing it, testing customer-facing bots and proving it with signed evidence.", "/vettor/", watch_video)
+
 # ---------------------------------------------------------------- sitemap
 import datetime as _dt
 LASTMOD = _dt.date.today().isoformat()
-urls = ["/", "/vettor/", "/demo/", "/solutions/", "/solutions/consumer-duty/", "/solutions/ai-discovery/", "/solutions/ai-agents/", "/solutions/provider-watch/", "/solutions/ai-risk-map/", "/solutions/uk-ai-regulation/", "/security/", "/about/", "/contact/", "/privacy/", "/cookies/", "/terms/", "/accessibility/"]
+urls = ["/", "/vettor/", "/demo/", "/watch/", "/solutions/", "/solutions/consumer-duty/", "/solutions/ai-discovery/", "/solutions/ai-agents/", "/solutions/provider-watch/", "/solutions/ai-risk-map/", "/solutions/uk-ai-regulation/", "/security/", "/about/", "/contact/", "/privacy/", "/cookies/", "/terms/", "/accessibility/"]
 with open(os.path.join(OUT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for u in urls:

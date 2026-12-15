@@ -100,6 +100,21 @@ def footer():
 <a class="to-top-float" href="#top" aria-label="Back to top">{UP}</a>'''
 
 
+def split_top(body):
+    """Option A (Dec 2026): the first screen (the hero, and the trust facts straight under it) stays dark; the rest
+    of the page sits on the light ground. Pages without a hero (legal, 404) are light below the header."""
+    import re
+    m = re.match(r'\s*(<section class="wrap (?:hero|page-hero)\b.*?</section>)', body, re.S)
+    if not m:
+        return f'<div class="light">\n{body}\n</div>'
+    top, rest = m.group(1), body[m.end():]
+    t = re.match(r'\s*(<section class="wrap trust-wrap\b.*?</section>)', rest, re.S)
+    if t:
+        top, rest = top + "\n" + t.group(1), rest[t.end():]
+    rest = rest.strip()
+    return top + (f'\n<div class="light">\n{rest}\n</div>' if rest else "")
+
+
 def page(path, title, desc, section, body, glow_b=True, noindex=False, ld=None):
     canon = SITE + path
     # structured data for search engines (a data block: not run as script, so the CSP is unchanged)
@@ -136,7 +151,7 @@ def page(path, title, desc, section, body, glow_b=True, noindex=False, ld=None):
 <div class="glow glow-a" aria-hidden="true"></div>{gb}
 {header(section)}
 <main id="main" tabindex="-1">
-{body}
+{split_top(body)}
 </main>
 {footer()}
 </div>

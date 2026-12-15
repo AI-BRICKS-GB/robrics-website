@@ -100,20 +100,6 @@ def footer():
 <a class="to-top-float" href="#top" aria-label="Back to top">{UP}</a>'''
 
 
-def split_top(body):
-    """Option A (Dec 2026): the first screen (the hero, and the trust facts straight under it) stays dark; the rest
-    of the page sits on the light ground. Pages without a hero (legal, 404) are light below the header."""
-    import re
-    m = re.match(r'\s*(<section class="wrap (?:hero|page-hero)\b.*?</section>)', body, re.S)
-    if not m:
-        return f'<div class="light">\n{body}\n</div>'
-    top, rest = m.group(1), body[m.end():]
-    t = re.match(r'\s*(<section class="wrap trust-wrap\b.*?</section>)', rest, re.S)
-    if t:
-        top, rest = top + "\n" + t.group(1), rest[t.end():]
-    rest = rest.strip()
-    return top + (f'\n<div class="light">\n{rest}\n</div>' if rest else "")
-
 
 def page(path, title, desc, section, body, glow_b=True, noindex=False, ld=None):
     canon = SITE + path
@@ -131,7 +117,7 @@ def page(path, title, desc, section, body, glow_b=True, noindex=False, ld=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">{robots}{canon_tag}
-<meta name="theme-color" content="#041A1C">
+<meta name="theme-color" content="#F3F7F6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Robrics">
 <meta property="og:title" content="{E(title)}">
@@ -146,12 +132,12 @@ def page(path, title, desc, section, body, glow_b=True, noindex=False, ld=None):
 <script src="/assets/js/site.js?v={JS_V}" defer></script>{ldj}
 </head>
 <body>
-<div class="page" id="top">
+<div class="page light" id="top">
 <a class="skip" href="#main">Skip to content</a>
 <div class="glow glow-a" aria-hidden="true"></div>{gb}
 {header(section)}
 <main id="main" tabindex="-1">
-{split_top(body)}
+{body}
 </main>
 {footer()}
 </div>

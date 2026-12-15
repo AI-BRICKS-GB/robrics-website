@@ -400,6 +400,9 @@ fieldset + .fields { margin-top: 24px; }
   --line: rgba(12, 36, 38, .11); --line-2: rgba(12, 36, 38, .2); --glass: #FFFFFF;
   background: var(--ground); color: var(--ink); color-scheme: light;
 }
+/* a faint 60px grid, as in the LinkedIn clips */
+.page.light { background-image: repeating-linear-gradient(0deg, transparent 0 59px, rgba(12, 36, 38, .05) 59px 60px), repeating-linear-gradient(90deg, transparent 0 59px, rgba(12, 36, 38, .05) 59px 60px); background-position: center top; }
+.light .site-footer { background-color: var(--ground-2); }
 body:has(.page.light) { background: #F3F7F6; }
 .light .glow-a { background: radial-gradient(circle, rgba(47, 211, 163, .14), rgba(243, 247, 246, 0) 60%); }
 .light .glow-b { background: radial-gradient(circle, rgba(115, 194, 255, .10), rgba(243, 247, 246, 0) 60%); }

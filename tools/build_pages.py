@@ -46,7 +46,7 @@ ICON = {
 CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'
 UP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
 BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>'
-LOGO_O = '<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12.6" fill="none" stroke="#5BE8B4" stroke-width="3.4"/><circle cx="15" cy="15" r="5.6" fill="none" stroke="#5BE8B4" stroke-width="2.6" opacity=".65"/><circle cx="22.5" cy="8" r="4" fill="#73C2FF"/></svg>'
+LOGO_O = '<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12.6" fill="none" stroke="#14A07C" stroke-width="3.4"/><circle cx="15" cy="15" r="5.6" fill="none" stroke="#14A07C" stroke-width="2.6" opacity=".65"/><circle cx="22.5" cy="8" r="4" fill="#3D9BE9"/></svg>'
 BRAND = f'<a class="brand" href="/" aria-label="Robrics, home">r{LOGO_O}brics</a>'
 
 NAV = [("Vettor", "/vettor/"), ("Solutions", "/solutions/"), ("Security", "/security/"), ("About", "/about/"), ("Contact", "/contact/")]

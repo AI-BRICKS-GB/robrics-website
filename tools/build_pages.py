@@ -360,7 +360,9 @@ vettor = f'''{page_hero("Vettor: AI assurance for regulated firms", "Find every 
  "39 controls covering governance, testing, customers, decisions, data, vendors, operations, agents and staff use, each with the evidence that proves it and how often it is reviewed.",
  "Mapped to 17 frameworks, including the FCA Consumer Duty, PRA model risk and outsourcing rules, DORA, ISO/IEC 42001, the NIST AI RMF, the EU AI Act, SAMA, SDAIA and RBI. Tests are mapped to 43 regulations and standards.",
  "EU AI Act classes and obligations with their dates, and rule changes matched to the AI systems they affect.",
- "Vendor and owner questionnaires, technical documentation, model cards and committee packs.",
+ "Technical documentation in the EU AI Act Annex IV structure and model cards, built from what Vettor already records, with any gaps marked for you to complete.",
+ "Questionnaires about your AI, from clients, auditors or group risk, answered in draft from your recorded evidence, with every source cited and a person approving each answer.",
+ "Vendor and owner questionnaires, impact assessments, DPIAs and committee packs.",
 ], single=True)}
 </div>
 <div class="col-media">{shot("register", 2064, 1440, "The AI register in Vettor: each system with its risk, owner, approval, last test, controls in place and reach")}</div>
@@ -390,7 +392,7 @@ vettor = f'''{page_hero("Vettor: AI assurance for regulated firms", "Find every 
 <h2 id="h-operate">Keep watching after go-live</h2>
 <div class="flow" aria-hidden="true"></div>
 {tiles([
- ("pulse", "Production monitoring", "What live bots really tell customers, checked every day."),
+ ("pulse", "Production monitoring", "Real conversations from your live bots, checked every day with the same rules as your tests, and a sample graded. Personal data is masked and the conversations never leave your environment."),
  ("eye", "Provider and model watch", "Spot a vendor changing the model, sub-processors or data location behind a tool you approved. <a href='/solutions/provider-watch/'>How it works</a>."),
  ("agent", "Agent blast radius", "What each agent could reach and do in the worst case."),
  ("doc", "Issues and AI incidents", "With owners, dates and regulator deadlines."),
@@ -481,7 +483,7 @@ consumer = f'''{page_hero("Show your chatbot delivers good outcomes for customer
 <div class="col-text">
 <h2 id="h-get">What you get</h2>
 <div class="flow" aria-hidden="true"></div>
-{checks(["A signed report per bot.", "Results by outcome and by rule.", "A re-test after every change."], single=True)}
+{checks(["A signed report per bot.", "Results by outcome and by rule.", "A re-test after every change.", "After go-live, real customer conversations checked every day against the same rules, with personal data masked and nothing leaving your environment.", "A monthly monitoring report, so you can show outcomes customers actually received, not only what the bot could do."], single=True)}
 </div>
 <div class="col-media">{shot("report", 2000, 1520, "A Vettor assurance report for a mortgage assistant: tests run, passed and failed, mapped to FCA Consumer Duty and the Consumer Credit sourcebook")}</div>
 </div>

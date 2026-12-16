@@ -456,3 +456,11 @@ body:has(.page.light) { background: #F3F7F6; }
 .transcript summary { cursor: pointer; font-weight: 500; color: var(--green); }
 .transcript div { margin-top: 12px; color: var(--ink-2); }
 .transcript p + p { margin-top: 10px; }
+/* the page-hero scanner finds things too: a few blips and a steady centre, like the home radar (calmer, no labels) */
+.hero-rings .blip { width: 10px; height: 10px; z-index: 1; }
+.hero-rings .hr-core { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: #5BE8B4; box-shadow: 0 0 14px #5BE8B4; z-index: 1; }
+.hero-rings .hr-core::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1px solid rgba(91, 232, 180, .6); animation: ping 3s ease-out infinite; }
+.light .hero-rings .blip-1 { background: #5BE8B4; box-shadow: 0 0 14px #5BE8B4; }
+.light .hero-rings .blip-2 { background: #73C2FF; box-shadow: 0 0 14px #73C2FF; }
+.light .hero-rings .blip-3 { background: #FFB547; box-shadow: 0 0 14px #FFB547; left: 30%; top: 30%; }
+@media (prefers-reduced-motion: reduce) { .hero-rings .hr-core::after { animation: none; } }

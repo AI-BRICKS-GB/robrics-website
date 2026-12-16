@@ -191,7 +191,7 @@ def page_hero(h1, lead, actions, crumb=None):
             a.append(f'<a class="{cls}" href="{href}">{label}</a>')
         acts = '<div class="actions">' + "".join(a) + "</div>"
     return f'''<section class="wrap page-hero">
-<div class="hero-rings" aria-hidden="true"></div>
+<div class="hero-rings" aria-hidden="true"><span class="hr-core"></span><span class="blip blip-1"></span><span class="blip blip-2"></span><span class="blip blip-3"></span></div>
 {c}<h1>{h1}</h1>
 <p class="lead">{lead}</p>
 {acts}
@@ -608,7 +608,7 @@ def risk_rows():
 
 
 riskmap = f'''<section class="wrap page-hero">
-<div class="hero-rings" aria-hidden="true"></div>
+<div class="hero-rings" aria-hidden="true"><span class="hr-core"></span><span class="blip blip-1"></span><span class="blip blip-2"></span><span class="blip blip-3"></span></div>
 <a class="crumb" href="{SOL_CRUMB[1]}">{BACK}{SOL_CRUMB[0]}</a>
 <h1>AI risk map</h1>
 <p class="lead">Ten AI risks that have already hit real firms, and the evidence Vettor gives you for each: that you found the AI involved, tested it, and can prove what you decided.</p>
@@ -781,7 +781,7 @@ pills = "\n".join(f'<label class="pill"><input type="radio" name="topic" value="
 def options(items, prompt):
     return f'<option value="">{prompt}</option>' + "".join(f"<option>{E(i)}</option>" for i in items)
 contact = f'''<section class="wrap page-hero">
-<div class="hero-rings" aria-hidden="true"></div>
+<div class="hero-rings" aria-hidden="true"><span class="hr-core"></span><span class="blip blip-1"></span><span class="blip blip-2"></span><span class="blip blip-3"></span></div>
 <a class="crumb" href="/">{BACK}Back to home</a>
 <h1>Talk to us about your AI</h1>
 <p class="lead">Tell us what AI your customers and staff use. We will show you what Vettor would find and test, and whether a pilot makes sense. No obligation.</p>
